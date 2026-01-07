@@ -11,3 +11,4 @@ if (Test-Path $venvPath) {
     Write-Host "Errore: Virtual environment non trovato!" -ForegroundColor Red
 }
 
+
