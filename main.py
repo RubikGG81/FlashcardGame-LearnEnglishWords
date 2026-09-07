@@ -169,22 +169,30 @@ def center(toplevel):
     toplevel.geometry("+%d+%d" % (x, y))
 
 
-
 def clicker():
-    global pop, me, counter_ok
+    global pop, counter_ok
     pop = Toplevel(window)
     center(pop)
     pop.title("Fine Partita!")
     pop.geometry("600x475")
     pop.config(bg=BACKGROUND_COLOR)
 
-    pop_label_score_letter = Label(pop, text=f"Percentuale di successo: \n", font=("comic", 20, "italic"),
-                                   bg=BACKGROUND_COLOR, fg="black")
+    pop_label_score_letter = Label(
+        pop,
+        text=f"Percentuale di successo: \n",
+        font=("comic", 20, "italic"),
+        bg=BACKGROUND_COLOR,
+        fg="black",
+    )
     pop_label_score_letter.pack()
 
-    pop_label_score = Label(pop, text=f"{round(counter_ok * 100 / CARDS_TO_GUESS)} %", font=("comic", 30, "bold"),
-                            bg="violet",
-                            fg="white")
+    pop_label_score = Label(
+        pop,
+        text=f"{round(counter_ok * 100 / CARDS_TO_GUESS)} %",
+        font=("comic", 30, "bold"),
+        bg="violet",
+        fg="white",
+    )
     pop_label_score.pack()
 
     pop_label = Label(pop, text="Cosa vuoi fare ora?", font=("arial", 20, "italic"), bg=BACKGROUND_COLOR, fg="black")
@@ -193,10 +201,28 @@ def clicker():
     my_frame = Frame(pop, bg=BACKGROUND_COLOR)
     my_frame.pack(pady=5)
 
-    yes = Button(my_frame, width=35, height=2, text="Termina l'apprendimento", font=("arial", 15, "italic"),
-                 command=lambda: choice("End"), bg="orange")
-    no = Button(my_frame, width=35, height=2, text="Ricomincia con un nuovo set di parole",
-                font=("arial", 15, "italic"), command=lambda: choice("Restart"), bg="orange")
+    yes = Button(
+        my_frame,
+        width=35,
+        height=2,
+        text="Termina l'apprendimento",
+        font=("arial", 15, "italic"),
+        command=lambda: choice("End"),
+        bg="orange",
+    )
+    
+    
+    no = Button(
+        my_frame,
+        width=35,
+        height=2,
+        text="Ricomincia con un nuovo set di parole",
+        font=("arial", 15, "italic"),
+        command=lambda: choice("Restart"),
+        bg="orange",
+    )
+    
+    
     replay = Button(my_frame, width=35, height=2, text="Prova a migliorare con lo stesso set di parole",
                     font=("arial", 15, "italic"), command=lambda: choice("Replay"), bg="orange")
     yes.grid(row=1, column=0, columnspan=1, pady=7)
@@ -215,7 +241,7 @@ ita_image = PhotoImage(file="images/card_back.png")
 canvas_image = canvas.create_image(500, 263, image=eng_image)
 canvas.grid(column=1, row=0, columnspan=3, rowspan=2)
 
-#Texts
+# Texts
 card_title = canvas.create_text(500, 150, text="Pronti per cominciare!", font=("arial", 40, "italic"), tags="kor1")
 canvas.bind('<Button-1>', object_click_event)
 
@@ -223,7 +249,7 @@ canvas.bind('<Button-1>', object_click_event)
 card_word = canvas.create_text(500, 263, text="Premi il tasto verde", font=("arial", 60, "bold"))
 # label_user.config(text="This is new text")
 
-#Labels
+# Labels
 star_image = PhotoImage(file="images/star3.png")
 poo_image = PhotoImage(file="images/poo2.png")
 
@@ -239,7 +265,7 @@ label_errcount.grid(column=4, row=0, pady=20, sticky="N")
 label_okcount = Label(text="0", font=("comics", 50, "bold"), fg="yellow", bg=BACKGROUND_COLOR)
 label_okcount.grid(column=0, row=0, pady=20, sticky="N")
 
-#Buttons
+# Buttons
 right = PhotoImage(file="images/right.png")
 button_ok = Button(command=increase_ok, image=right, state="normal", highlightthickness=0)
 button_ok.grid(column=3, row=3)
@@ -254,4 +280,3 @@ button_check.grid(column=2, row=3)
 
 window.protocol("WM_DELETE_WINDOW", on_closing_main)
 window.mainloop()
-
